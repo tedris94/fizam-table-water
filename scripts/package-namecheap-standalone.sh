@@ -14,6 +14,7 @@ pnpm install --frozen-lockfile
 # Next.js static generation runs Payload in parallel workers. Run migrations once here
 # so prodMigrations on connect only see an up-to-date schema (avoids SQLITE race errors).
 mkdir -p data
+rm -f data/fizam.db data/fizam.db-wal data/fizam.db-shm
 export PAYLOAD_SECRET="${PAYLOAD_SECRET:-ci-build-placeholder-secret}"
 pnpm payload migrate
 
