@@ -1,5 +1,5 @@
 import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-sqlite'
-import { runIgnoreDup } from './_runIgnoreDup'
+import { runIgnoreDup } from '../lib/migrateIgnoreDup'
 
 export async function up({ db }: MigrateUpArgs): Promise<void> {
   await runIgnoreDup(db, sql`ALTER TABLE \`site_settings\` ADD \`show_login_demo_card\` integer DEFAULT true;`)
